@@ -1,0 +1,651 @@
+/* Win98 复古灰 · 莫名其妙 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background: #008080;
+  color: #000;
+  font-family: "MS Sans Serif", "Microsoft YaHei", "SimSun", "宋体", sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: none;
+  overflow-x: hidden;
+}
+
+.desktop {
+  min-height: 100vh;
+  padding: 24px 16px 64px;
+  position: relative;
+}
+
+/* ---------- 桌面图标 ---------- */
+.desktop-icons {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  z-index: 1;
+}
+
+.desk-icon {
+  width: 72px;
+  text-align: center;
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+  text-shadow: 1px 1px 0 #000;
+  user-select: none;
+}
+
+.desk-icon .icon-art {
+  font-size: 28px;
+  line-height: 1.1;
+  filter: drop-shadow(1px 1px 0 #000);
+}
+
+.desk-icon:hover span {
+  background: #000080;
+}
+
+/* ---------- 窗口 ---------- */
+.window {
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #dfdfdf #000 #000 #dfdfdf;
+  box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #808080;
+  max-width: 760px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.title-bar {
+  background: #000080;
+  background: linear-gradient(90deg, #000080, #1084d0);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 4px 3px 8px;
+  font-weight: bold;
+  font-size: 13px;
+  user-select: none;
+}
+
+.title-bar-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.title-bar-controls {
+  display: flex;
+  gap: 2px;
+}
+
+.title-bar-controls button {
+  width: 18px;
+  height: 16px;
+  background: #c0c0c0;
+  border: 1px solid;
+  border-color: #fff #000 #000 #fff;
+  box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080;
+  position: relative;
+  cursor: pointer;
+  padding: 0;
+  font-size: 0;
+}
+
+.title-bar-controls button[aria-label="最小化"]::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  bottom: 3px;
+  width: 8px;
+  height: 2px;
+  background: #000;
+}
+
+.title-bar-controls button[aria-label="最大化"]::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 10px;
+  height: 9px;
+  border: 1px solid #000;
+  border-top-width: 2px;
+}
+
+.title-bar-controls button[aria-label="关闭"]::after,
+#dialog-x::after {
+  content: "×";
+  position: absolute;
+  inset: 0;
+  font-size: 14px;
+  line-height: 14px;
+  text-align: center;
+  color: #000;
+  font-weight: bold;
+}
+
+.title-bar-controls button:active {
+  border-color: #000 #fff #fff #000;
+}
+
+/* ---------- 菜单栏 ---------- */
+.menu-bar {
+  display: flex;
+  gap: 2px;
+  padding: 3px 6px;
+  border-bottom: 1px solid #808080;
+  font-size: 13px;
+  user-select: none;
+}
+
+.menu-item {
+  padding: 1px 8px;
+  cursor: pointer;
+}
+
+.menu-item:hover {
+  background: #000080;
+  color: #fff;
+}
+
+/* ---------- 窗口内容 ---------- */
+.window-body {
+  padding: 14px 16px 18px;
+}
+
+.site-title {
+  text-align: center;
+  font-size: 26px;
+  font-weight: bold;
+  font-family: "SimSun", "宋体", "MS Sans Serif", serif;
+  letter-spacing: 2px;
+  color: #000080;
+  margin: 6px 0 2px;
+  text-shadow: 2px 2px 0 #fff;
+}
+
+.site-sub {
+  text-align: center;
+  font-size: 13px;
+  color: #333;
+  margin-bottom: 12px;
+}
+
+.blink {
+  animation: blink 1s steps(1) infinite;
+  color: #c00000;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* 跑马灯 */
+.marquee-box {
+  background: #000;
+  color: #00ff00;
+  border: 2px solid;
+  border-color: #808080 #fff #fff #808080;
+  padding: 5px 0;
+  font-family: "Courier New", monospace;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+/* 施工横幅 */
+.construction {
+  background: repeating-linear-gradient(
+    -45deg,
+    #ffd400,
+    #ffd400 12px,
+    #000 12px,
+    #000 24px
+  );
+  text-align: center;
+  padding: 6px 0;
+  margin-bottom: 14px;
+  border: 2px solid #000;
+}
+
+.construction span {
+  background: #000;
+  color: #ffd400;
+  font-weight: bold;
+  padding: 2px 14px;
+  letter-spacing: 3px;
+  font-size: 14px;
+}
+
+/* 分组框 */
+.group {
+  border: 2px solid;
+  border-color: #808080 #fff #fff #808080;
+  background: #c0c0c0;
+  margin: 0 0 14px;
+  padding: 12px 14px 10px;
+  position: relative;
+}
+
+.group legend {
+  padding: 0 6px;
+  font-weight: bold;
+  font-size: 13px;
+  color: #000080;
+}
+
+.group p {
+  margin: 4px 0;
+}
+
+/* Win98 按钮 */
+.win-btn {
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #fff #000 #000 #fff;
+  box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080;
+  padding: 4px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  color: #000;
+  min-width: 72px;
+}
+
+.win-btn:hover {
+  background: #d4d4d4;
+}
+
+.win-btn:active {
+  border-color: #000 #fff #fff #000;
+  box-shadow: inset 1px 1px 0 #808080;
+  padding: 5px 13px 3px 15px;
+}
+
+.win-btn:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: -4px;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.btn-row.center {
+  justify-content: center;
+}
+
+.reply {
+  background: #000;
+  color: #00ff00;
+  font-family: "Courier New", monospace;
+  font-size: 13px;
+  padding: 6px 10px;
+  min-height: 32px;
+  margin-top: 10px !important;
+  border: 2px solid;
+  border-color: #808080 #fff #fff #808080;
+}
+
+.tiny {
+  font-size: 12px;
+  color: #333;
+}
+
+/* 访客计数器 */
+.counter {
+  display: inline-block;
+  background: #000;
+  color: #00ff00;
+  font-family: "Courier New", monospace;
+  font-size: 18px;
+  letter-spacing: 4px;
+  padding: 2px 8px;
+  border: 2px solid;
+  border-color: #808080 #fff #fff #808080;
+  vertical-align: middle;
+}
+
+.progress {
+  display: inline-block;
+  width: 120px;
+  height: 12px;
+  background: #fff;
+  border: 1px solid #808080;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+
+.progress-fill {
+  display: block;
+  height: 100%;
+  background: #000080;
+  width: 87%;
+}
+
+/* 公告 */
+.announce {
+  background: #ffffcc;
+  border: 2px solid #808080;
+  border-color: #808080 #fff #fff #808080;
+  padding: 8px 10px;
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+
+.announce-tag {
+  background: #c00000;
+  color: #fff;
+  padding: 1px 6px;
+  font-weight: bold;
+  margin-right: 6px;
+  font-size: 12px;
+}
+
+/* 留言簿 */
+.guestbook {
+  background: #fff;
+  border: 2px solid;
+  border-color: #808080 #fff #fff #808080;
+  padding: 8px 10px;
+  max-height: 240px;
+  overflow-y: auto;
+  margin-bottom: 8px;
+}
+
+.gb-entry {
+  border-bottom: 1px dotted #999;
+  padding: 6px 0;
+  font-size: 13px;
+}
+
+.gb-entry:last-child {
+  border-bottom: none;
+}
+
+.gb-head {
+  font-weight: bold;
+  color: #000080;
+}
+
+.gb-head span {
+  font-weight: normal;
+  color: #777;
+  font-size: 11px;
+  margin-left: 4px;
+}
+
+.gb-body {
+  margin-top: 2px;
+}
+
+.gb-body em {
+  color: #666;
+  font-style: normal;
+}
+
+/* 友情链接 */
+.link-list {
+  list-style: none;
+}
+
+.link-list li {
+  margin: 3px 0;
+}
+
+.link-list a {
+  color: #0000ee;
+  text-decoration: underline;
+}
+
+.link-list a:visited {
+  color: #551a8b;
+}
+
+/* 徽章 */
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.badge {
+  width: 88px;
+  height: 31px;
+  border: 1px solid #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  line-height: 1.15;
+  text-align: center;
+  font-family: "Courier New", monospace;
+  letter-spacing: 0.5px;
+}
+
+.badge b {
+  font-size: 11px;
+}
+
+.badge-netscape { background: #000; color: #00ff00; }
+.badge-html { background: #fff; color: #c00000; }
+.badge-pad { background: #000080; color: #fff; }
+.badge-res { background: #ffd400; color: #000; }
+
+/* 页脚 */
+.site-footer {
+  text-align: center;
+  font-size: 12px;
+  border-top: 2px solid #808080;
+  padding-top: 10px;
+  margin-top: 6px;
+}
+
+.site-footer a {
+  color: #000080;
+}
+
+/* ---------- 弹窗 ---------- */
+.popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(340px, calc(100vw - 32px));
+  z-index: 50;
+  animation: pop-in 0.18s ease-out;
+}
+
+@keyframes pop-in {
+  from { transform: translate(-50%, -50%) scale(0.85); opacity: 0; }
+  to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+.popup[hidden] {
+  display: none;
+}
+
+.popup-body {
+  text-align: center;
+  padding: 14px 16px 16px;
+}
+
+.popup-big {
+  font-size: 22px;
+  font-weight: bold;
+  color: #c00000;
+  margin-bottom: 4px;
+}
+
+/* ---------- 任务栏 ---------- */
+.taskbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 36px;
+  background: #c0c0c0;
+  border-top: 2px solid #fff;
+  display: flex;
+  align-items: center;
+  padding: 3px 4px;
+  gap: 4px;
+  z-index: 100;
+}
+
+.start-btn {
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #fff #000 #000 #fff;
+  box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080;
+  padding: 2px 8px;
+  font-family: inherit;
+  font-weight: bold;
+  font-size: 13px;
+  cursor: pointer;
+  height: 28px;
+}
+
+.start-btn:active,
+.start-btn.open {
+  border-color: #000 #fff #fff #000;
+}
+
+.taskbar-item {
+  flex: 1;
+  max-width: 220px;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #808080 #fff #fff #808080;
+  box-shadow: inset 1px 1px 0 #dfdfdf;
+  padding: 2px 8px;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  height: 28px;
+  line-height: 22px;
+  margin-left: 4px;
+}
+
+.taskbar-clock {
+  margin-left: auto;
+  border: 2px solid;
+  border-color: #808080 #fff #fff #808080;
+  padding: 2px 10px;
+  font-size: 12px;
+  height: 28px;
+  line-height: 22px;
+}
+
+/* 开始菜单 */
+.start-menu {
+  position: fixed;
+  left: 4px;
+  bottom: 40px;
+  width: 180px;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #fff #000 #000 #fff;
+  box-shadow: 2px 2px 0 rgba(0,0,0,0.35);
+  padding: 4px;
+  z-index: 101;
+}
+
+.start-menu[hidden] {
+  display: none;
+}
+
+.start-menu-item {
+  padding: 6px 10px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.start-menu-item:hover {
+  background: #000080;
+  color: #fff;
+}
+
+/* ---------- 通用对话框 ---------- */
+.dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(340px, calc(100vw - 32px));
+  z-index: 200;
+}
+
+.dialog[hidden] {
+  display: none;
+}
+
+.dialog-body {
+  padding: 16px;
+}
+
+.dialog-body p {
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+
+/* ---------- 移动端 ---------- */
+@media (max-width: 640px) {
+  .desktop {
+    padding: 76px 8px 60px;
+  }
+
+  .desktop-icons {
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  .desk-icon {
+    width: 56px;
+  }
+
+  .site-title {
+    font-size: 19px;
+    letter-spacing: 1px;
+  }
+
+  .window-body {
+    padding: 12px 10px 14px;
+  }
+
+  .taskbar-item {
+    display: none;
+  }
+
+  .group {
+    padding: 10px 10px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blink {
+    animation: none;
+  }
+  .popup {
+    animation: none;
+  }
+}
