@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>莫名其妙 - 一个莫名其妙的网站</title>
+<meta name="description" content="一个莫名其妙的网站。建于 1998 年 2 月 30 日，至今已有 -3 天。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23008080'/%3E%3Crect x='2' y='2' width='12' height='12' fill='%23c0c0c0' stroke='%23000'/%3E%3Ctext x='8' y='12' font-size='10' text-anchor='middle' font-family='monospace'%3E%3F%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="desktop">
+
+  <!-- 桌面图标 -->
+  <div class="desktop-icons">
+    <div class="desk-icon" id="icon-mycomputer" title="我的电脑">
+      <div class="icon-art">🖥</div>
+      <span>我的电脑</span>
+    </div>
+    <div class="desk-icon" id="icon-recycle" title="回收站">
+      <div class="icon-art">🗑</div>
+      <span>回收站</span>
+    </div>
+    <div class="desk-icon" id="icon-nonsense" title="莫名其妙.txt">
+      <div class="icon-art">📄</div>
+      <span>莫名其妙.txt</span>
+    </div>
+  </div>
+
+  <!-- 主窗口 -->
+  <main class="window" id="main-window" role="main">
+    <div class="title-bar" id="title-bar">
+      <span class="title-bar-text">wtf.exe - 莫名其妙</span>
+      <div class="title-bar-controls">
+        <button aria-label="最小化" data-act="min"></button>
+        <button aria-label="最大化" data-act="max"></button>
+        <button aria-label="关闭" data-act="close"></button>
+      </div>
+    </div>
+
+    <div class="menu-bar" role="menubar">
+      <span class="menu-item" data-menu="文件">文件(F)</span>
+      <span class="menu-item" data-menu="编辑">编辑(E)</span>
+      <span class="menu-item" data-menu="查看">查看(V)</span>
+      <span class="menu-item" data-menu="帮助">帮助(H)</span>
+    </div>
+
+    <div class="window-body">
+
+      <!-- 闪烁标题 -->
+      <h1 class="site-title">★ 欢 迎 来 到 <span class="blink">莫 名 其 妙</span> 小 站 ★</h1>
+      <p class="site-sub">— 一个连站长自己都不知道在干嘛的网站 —</p>
+
+      <!-- 跑马灯 -->
+      <div class="marquee-box">
+        <marquee scrollamount="5" behavior="scroll" direction="left">
+          ★ 本站正在施工中，请戴安全帽浏览 ★ 最后更新：昨天 ★ 留言簿已重新装修 ★ 请不要在午夜 12 点访问本站，站长要睡觉 ★ 本站最佳浏览分辨率 800×600，更大的屏幕站长没买 ★ 本站已通过 HTML 3.2 认证（自称） ★
+        </marquee>
+      </div>
+
+      <!-- 施工横幅 -->
+      <div class="construction">
+        <span>🚧 施 工 中 🚧</span>
+      </div>
+
+      <!-- 站长的话 -->
+      <fieldset class="group">
+        <legend>站长的话</legend>
+        <p>本站建于 1998 年 2 月 30 日，至今已有 <b>-3</b> 天。</p>
+        <p>我本来想做一个有用的网站，但是有用的网站太多了，所以我做了一个没用的。</p>
+        <p>如果你看懂了本站，说明你没看懂。</p>
+        <p>本站内容纯属莫名其妙，如有雷同，说明你也莫名其妙。</p>
+      </fieldset>
+
+      <!-- 按钮区 -->
+      <fieldset class="group">
+        <legend>莫名其妙按钮区</legend>
+        <div class="btn-row">
+          <button class="win-btn" id="btn-me">点我</button>
+          <button class="win-btn" id="btn-dont">别点我</button>
+          <button class="win-btn" id="btn-again">再点一次</button>
+          <button class="win-btn" id="btn-really-dont">真的别点</button>
+        </div>
+        <p class="reply" id="reply" aria-live="polite">（还没点，按钮在等你。）</p>
+        <p class="tiny">莫名其妙值：<span id="nonsense-score">0</span></p>
+      </fieldset>
+
+      <!-- 访客计数器 -->
+      <fieldset class="group">
+        <legend>访客计数器</legend>
+        <p>您是第 <span class="counter" id="hit-counter">00000000</span> 位莫名其妙的访客</p>
+        <p class="tiny">今日莫名其妙指数：<span id="nonsense-index">87</span>%
+          <span class="progress"><span class="progress-fill" id="index-bar"></span></span>
+        </p>
+        <p class="tiny">上次访问：<span id="last-visit">这是你第一次来</span></p>
+      </fieldset>
+
+      <!-- 公告 -->
+      <div class="announce">
+        <span class="announce-tag">公告</span>
+        <span id="announce-text">本站今日暂停服务，原因：没有原因。</span>
+      </div>
+
+      <!-- 留言簿 -->
+      <fieldset class="group">
+        <legend>留言簿</legend>
+        <div class="guestbook">
+          <div class="gb-entry">
+            <div class="gb-head">路过的外星人 <span>来自 火星 · 1999-02-30 25:61</span></div>
+            <div class="gb-body">看不懂，但是大为震撼。</div>
+          </div>
+          <div class="gb-entry">
+            <div class="gb-head">IE4.0 用户 <span>来自 电话线 · 2001-13-01 08:00</span></div>
+            <div class="gb-body">页面加载了 3 分钟，值了。</div>
+          </div>
+          <div class="gb-entry">
+            <div class="gb-head">一个没有名字的人 <span>来自 隔壁 · 昨天</span></div>
+            <div class="gb-body">请问这是干嘛的？<br><em>站长回复：我也不知道。</em></div>
+          </div>
+          <div class="gb-entry">
+            <div class="gb-head">Netscape 用户 <span>来自 被淘汰的电脑 · 1998-01-01</span></div>
+            <div class="gb-body">站长好，请问怎么关闭弹窗？<br><em>站长回复：关不掉。</em></div>
+          </div>
+        </div>
+        <p class="tiny">留言簿暂时坏了，修不好了，就这样吧。</p>
+      </fieldset>
+
+      <!-- 友情链接 -->
+      <fieldset class="group">
+        <legend>莫名其妙联盟</legend>
+        <ul class="link-list">
+          <li><a href="#" class="dead-link">莫名其妙联盟总站</a></li>
+          <li><a href="#" class="dead-link">另一个莫名其妙的网站</a></li>
+          <li><a href="#" class="dead-link">站长的个人主页（不存在）</a></li>
+          <li><a href="#" class="dead-link">更多莫名其妙 →</a></li>
+        </ul>
+      </fieldset>
+
+      <!-- 徽章 -->
+      <div class="badges">
+        <div class="badge badge-netscape">Netscape<br><b>NOW!</b></div>
+        <div class="badge badge-html">HTML<br><b>3.2</b></div>
+        <div class="badge badge-pad">Made on<br><b>记事本</b></div>
+        <div class="badge badge-res">最佳浏览<br><b>800×600</b></div>
+      </div>
+
+      <!-- 页脚版权 -->
+      <footer class="site-footer">
+        <p>
+          <a href="https://copyright.shiorko.dpdns.org" target="_blank" rel="noopener">© 2026 Shiorko. All rights reserved.</a>
+        </p>
+        <p>
+          <a href="https://copyright.shiorko.dpdns.org" target="_blank" rel="noopener">© 2026 希科. All rights reserved.</a>
+        </p>
+        <p class="tiny">唯一官方邮箱：shiorko@qq.com · 最后更新：1999-02-30</p>
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- 弹窗广告 -->
+  <div class="window popup" id="popup" role="dialog" aria-label="莫名其妙的弹窗">
+    <div class="title-bar">
+      <span class="title-bar-text">🎉 恭喜您！</span>
+      <div class="title-bar-controls">
+        <button aria-label="关闭" data-act="popup-close"></button>
+      </div>
+    </div>
+    <div class="window-body popup-body">
+      <p class="popup-big">恭喜您！</p>
+      <p>您是第 <b id="popup-number">1</b> 位莫名其妙的人！</p>
+      <p>点击下方按钮领取<b>莫名其妙</b>。</p>
+      <div class="btn-row center">
+        <button class="win-btn" id="popup-claim">领取莫名其妙</button>
+        <button class="win-btn" id="popup-later">以后再说</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 开始菜单 -->
+  <div class="start-menu" id="start-menu" hidden>
+    <div class="start-menu-item" data-start="程序">📁 程序</div>
+    <div class="start-menu-item" data-start="文档">📄 文档</div>
+    <div class="start-menu-item" data-start="设置">⚙ 设置</div>
+    <div class="start-menu-item" data-start="关机">⏻ 关机...</div>
+  </div>
+
+  <!-- 任务栏 -->
+  <div class="taskbar">
+    <button class="start-btn" id="start-btn">⊞ 开始</button>
+    <div class="taskbar-item">wtf.exe - 莫名其妙</div>
+    <div class="taskbar-clock" id="clock">00:00</div>
+  </div>
+
+</div>
+
+<!-- 通用对话框 -->
+<div class="window dialog" id="dialog" role="dialog" aria-modal="true" hidden>
+  <div class="title-bar">
+    <span class="title-bar-text" id="dialog-title">提示</span>
+    <div class="title-bar-controls">
+      <button aria-label="关闭" id="dialog-x"></button>
+    </div>
+  </div>
+  <div class="window-body dialog-body">
+    <p id="dialog-text"></p>
+    <div class="btn-row center">
+      <button class="win-btn" id="dialog-ok">确定</button>
+      <button class="win-btn" id="dialog-cancel">也确定</button>
+    </div>
+  </div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
